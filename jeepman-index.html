@@ -1,156 +1,180 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101522">
-  <meta name="description" content="Jeepman's personal coding corner.">
-  <title>Jeepman — About Me</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #b8f34a;
-      --panel: #e5ffad;
-      --panel-border: #79b82c;
-      --text: #203719;
-      --muted: #49633a;
-      --accent: #39751f;
-      --accent-2: #6b9d2c;
-      --shadow: 0 12px 30px rgba(48, 88, 20, .14);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeepman | About Me</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #263b19;
+    background: linear-gradient(135deg, #c7fa62, #83cb37, #5eaa34);
+}
+
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+}
+
+.card {
+    background: #eaffc2;
+    border: 2px solid #79b82c;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 8px 20px rgba(48, 88, 20, 0.15);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 3px solid white;
+}
+
+h1 {
+    margin: 0;
+    font-size: 42px;
+}
+
+.username {
+    color: #39751f;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.tagline {
+    color: #49633a;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #a5ce70;
+    margin: 30px 0;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+.about {
+    color: #49633a;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.links a {
+    display: block;
+    padding: 16px;
+    background: #d5f5a0;
+    border: 1px solid #8abf45;
+    border-radius: 10px;
+    color: #315c1c;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.links a:hover {
+    background: #c0ec7b;
+    transform: translateY(-2px);
+}
+
+footer {
+    text-align: center;
+    color: #355d20;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .profile {
+        flex-direction: column;
+        align-items: flex-start;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 32px 18px;
-      display: grid;
-      place-items: center;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background: linear-gradient(135deg, #c7fa62 0%, #9cdb3c 52%, #70bd3a 100%);
-    }
-    .page { width: min(760px, 100%); }
-    .topline {
-      margin-bottom: 14px; color: #355d20;
-      font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
-    }
+
     .card {
-      position: relative; overflow: hidden; padding: clamp(26px, 6vw, 54px);
-      border: 2px solid var(--panel-border); border-radius: 18px;
-      background: var(--panel); box-shadow: var(--shadow);
+        padding: 24px;
     }
-    .card::before {
-      content: none;
+
+    h1 {
+        font-size: 34px;
     }
-    .profile { position: relative; display: flex; align-items: center; gap: 24px; }
-    .avatar {
-      width: 116px; height: 116px; flex: 0 0 auto; object-fit: cover;
-      border-radius: 18px; border: 3px solid #fff8d8;
-      box-shadow: 0 5px 14px rgba(48, 88, 20, .18);
-    }
-    h1 { margin: 0 0 7px; font-size: clamp(2.2rem, 7vw, 3.7rem); line-height: 1; letter-spacing: -.055em; }
-    .handle { color: var(--accent); font-weight: 650; }
-    .tagline { margin: 12px 0 0; color: var(--muted); font-size: 1rem; }
-    .rule { height: 1px; margin: 34px 0 28px; background: linear-gradient(90deg, transparent, var(--panel-border), transparent); }
-    h2 { margin: 0 0 12px; font-size: 1.1rem; letter-spacing: .01em; }
-    .about { max-width: 58ch; color: var(--muted); font-size: 1.04rem; line-height: 1.8; margin: 0; }
-    .links { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 28px; }
-    .link {
-      min-height: 58px; display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 0 18px; border-radius: 15px;
-      border: 1px solid var(--panel-border); background: rgba(255,255,255,.045);
-      color: var(--text); text-decoration: none; font-weight: 650;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease;
-    }
-    .link:hover, .link:focus-visible {
-      transform: translateY(-3px); border-color: rgba(139,184,255,.65);
-      background: rgba(139,184,255,.10); outline: none;
-    }
-    .arrow { color: var(--accent); font-size: 1.2rem; }
-    .footer {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; margin-top: 22px; color: var(--muted); font-size: .82rem;
-    }
-    .theme-button {
-      border: 1px solid var(--panel-border); background: transparent; color: var(--muted);
-      border-radius: 999px; padding: 8px 13px; cursor: pointer; font: inherit;
-    }
-    .theme-button:hover { color: var(--text); border-color: var(--accent); }
-    body.light {
-      color-scheme: light; --bg: #b8f34a; --panel: #e5ffad;
-      --panel-border: #79b82c; --text: #203719; --muted: #49633a;
-      --accent: #39751f; --accent-2: #6b9d2c;
-      --shadow: 0 12px 30px rgba(48, 88, 20, .14);
-      background: linear-gradient(135deg, #c7fa62 0%, #9cdb3c 52%, #70bd3a 100%);
-    }
-    body.light {
-      --bg: #91d83c; --panel: #d4f58c; --panel-border: #659e2c;
-      --text: #1c3514; --muted: #3e5b2d; --accent: #2d641d;
-      background: linear-gradient(135deg, #a9e84d 0%, #83cb37 55%, #5eaa34 100%);
-    }
-    body.light .link { background: rgba(55, 100, 25, .06); }
-    @media (max-width: 540px) {
-      body { padding: 18px 12px; }
-      .profile { align-items: flex-start; flex-direction: column; gap: 18px; }
-      .avatar { width: 100px; height: 100px; border-radius: 24px; }
-      .links { grid-template-columns: 1fr; }
-      .footer { align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <main class="page">
-    <div class="topline">
-      <span>Personal page</span>
+
+<div class="container">
+    <div class="card">
+
+        <div class="profile">
+            <img src="profile.webp" class="avatar" alt="Jeepman">
+
+            <div>
+                <h1>Jeepman</h1>
+                <div class="username">@jeepman</div>
+                <p class="tagline">Coder, creator, and positive thinker.</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <h2>About Me</h2>
+
+        <p class="about">
+            I'm a good coder who enjoys creating things and
+            learning new skills. I love to be on the bright
+            side of everything, keep a positive mindset,
+            and look for the good in every situation.
+        </p>
+
+        <hr>
+
+        <h2>My Profiles</h2>
+
+        <div class="links">
+            <a href="https://penguinmod.com/profile?user=jeepman"
+               target="_blank">
+                PenguinMod Profile →
+            </a>
+
+            <a href="https://codetorch.net/users/jeepman7"
+               target="_blank">
+                CodeTorch Profile →
+            </a>
+        </div>
+
     </div>
 
-    <section class="card" aria-labelledby="profile-name">
-      <div class="profile">
-        <img class="avatar" src="profile.webp" alt="Jeepman's profile picture">
-        <div>
-          <h1 id="profile-name">Jeepman</h1>
-          <div class="handle">@jeepman</div>
-          <p class="tagline">Coder, creator, and positive thinker.</p>
-        </div>
-      </div>
-
-      <div class="rule"></div>
-
-      <section aria-labelledby="about-heading">
-        <h2 id="about-heading">About Me</h2>
-        <p class="about">
-          I'm a good coder who enjoys creating things and learning new skills.
-          I love to be on the bright side of everything, keep a positive mindset,
-          and look for the good in every situation.
-        </p>
-      </section>
-
-      <nav class="links" aria-label="Jeepman profiles">
-        <a class="link" href="https://penguinmod.com/profile?user=jeepman" target="_blank" rel="noopener noreferrer">
-          <span>PenguinMod Profile</span><span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="link" href="https://codetorch.net/users/jeepman7" target="_blank" rel="noopener noreferrer">
-          <span>CodeTorch Profile</span><span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </nav>
-    </section>
-
-    <footer class="footer">
-      <span>Made by Jeepman</span>
-      <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false">Switch theme</button>
+    <footer>
+        Made by Jeepman
     </footer>
-  </main>
+</div>
 
-  <script>
-    const toggle = document.querySelector("#theme-toggle");
-
-    toggle.addEventListener("click", () => {
-      const isLight = document.body.classList.toggle("light");
-      toggle.setAttribute("aria-pressed", String(isLight));
-    });
-  </script>
 </body>
 </html>
+
