@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,11 +23,31 @@ body {
     font-family: Arial, sans-serif;
     color: #263b19;
     background: linear-gradient(135deg, #c7fa62, #83cb37, #5eaa34);
+    transition: background 0.3s, color 0.3s;
 }
 
 .container {
     max-width: 700px;
     margin: 50px auto;
+}
+
+.theme-toggle {
+    display: block;
+    margin: 0 0 20px auto;
+    padding: 11px 17px;
+    background: #315c1c;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.theme-toggle:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
 }
 
 .card {
@@ -36,6 +56,7 @@ body {
     border-radius: 18px;
     padding: 35px;
     box-shadow: 0 8px 20px rgba(48, 88, 20, 0.15);
+    transition: background 0.3s, border-color 0.3s;
 }
 
 .profile {
@@ -114,6 +135,49 @@ footer {
     font-size: 13px;
 }
 
+/* DARK MODE */
+body.dark-mode {
+    color: #ecf5e6;
+    background: linear-gradient(135deg, #102b19, #183d25, #24502d);
+}
+
+body.dark-mode .card {
+    background: #203b2a;
+    border-color: #426d3c;
+}
+
+body.dark-mode .username {
+    color: #b7ee91;
+}
+
+body.dark-mode .tagline,
+body.dark-mode .about {
+    color: #c1d6b8;
+}
+
+body.dark-mode hr {
+    border-top-color: #52734a;
+}
+
+body.dark-mode .links a {
+    background: #31583a;
+    border-color: #527b4d;
+    color: #e5ffd6;
+}
+
+body.dark-mode .links a:hover {
+    background: #416e49;
+}
+
+body.dark-mode footer {
+    color: #c1d6b8;
+}
+
+body.dark-mode .theme-toggle {
+    background: #eaffc2;
+    color: #263b19;
+}
+
 @media (max-width: 500px) {
     .profile {
         flex-direction: column;
@@ -134,6 +198,12 @@ footer {
 <body>
 
 <div class="container">
+
+    <button class="theme-toggle" id="theme-toggle"
+        onclick="toggleTheme()">
+        🌙 Dark Mode
+    </button>
+
     <div class="card">
 
         <div class="profile">
@@ -186,5 +256,30 @@ footer {
     </footer>
 </div>
 
+<script>
+function applyTheme(theme) {
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    const button = document.getElementById("theme-toggle");
+
+    button.textContent = theme === "dark"
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+}
+
+function toggleTheme() {
+    const isDark = document.body.classList.contains("dark-mode");
+    const newTheme = isDark ? "light" : "dark";
+
+    applyTheme(newTheme);
+    localStorage.setItem("jeepman-theme", newTheme);
+}
+
+// Load the saved theme
+const savedTheme = localStorage.getItem("jeepman-theme") || "light";
+applyTheme(savedTheme);
+</script>
+
 </body>
 </html>
+```
