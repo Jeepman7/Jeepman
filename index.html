@@ -128,6 +128,20 @@ h2 {
     transform: translateY(-2px);
 }
 
+.project-embed {
+    width: 100%;
+    max-width: 482px;
+    margin: 15px auto 0;
+}
+
+.project-embed iframe {
+    display: block;
+    width: 100%;
+    height: 402px;
+    border: 0;
+    border-radius: 12px;
+}
+
 footer {
     text-align: center;
     color: #355d20;
@@ -270,12 +284,30 @@ body.dark-mode .theme-toggle {
                target="_blank" rel="noopener noreferrer">
                 Clover123 on CodeTorch
             </a>
+
             <h2>My Big Project</h2>
+
             <a href="bigproject/"
                target="_blank" rel="noopener noreferrer">
                 Torchy Jump
             </a>
-            
+        </div>
+
+        <hr>
+
+        <h2>My Most Viewed Project on CodeTorch</h2>
+
+        <p class="about">
+            Check out my most viewed project on CodeTorch!
+        </p>
+
+        <div class="project-embed">
+            <iframe
+                src="https://codetorch.net/projects/393138/embed?layout=project"
+                title="Jeepman's Most Viewed CodeTorch Project"
+                allow="autoplay; camera; microphone; fullscreen; gamepad; clipboard-write"
+                allowfullscreen>
+            </iframe>
         </div>
 
     </div>
