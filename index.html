@@ -105,6 +105,13 @@ h2 {
     font-size: 16px;
 }
 
+.rotur-embeds {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
 .links {
     display: flex;
     flex-direction: column;
@@ -215,10 +222,10 @@ body.dark-mode .theme-toggle {
 </head>
 
 <body>
+
 <script src="https://embed.rotur.dev/embed.js"></script>
-<div data-rotur-tip="jeepman7" data-amount="1"></div>
+
 <div class="container">
-<div data-rotur-profile="jeepman7"></div>    
 
     <button class="theme-toggle" id="theme-toggle"
         onclick="toggleTheme()">
@@ -247,6 +254,15 @@ body.dark-mode .theme-toggle {
             side of everything, keep a positive mindset,
             and look for the good in every situation.
         </p>
+
+        <!-- ROTUR EMBEDS INSIDE ABOUT ME -->
+        <div class="rotur-embeds">
+
+            <div data-rotur-tip="jeepman7" data-amount="1"></div>
+
+            <div data-rotur-profile="jeepman7"></div>
+
+        </div>
 
         <hr>
 
